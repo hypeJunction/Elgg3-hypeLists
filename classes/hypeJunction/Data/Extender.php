@@ -75,7 +75,13 @@ class Extender {
 			]);
 		}
 
-		$tag_names = \elgg_get_registered_tag_metadata_names();
+		$tag_names = [];
+		foreach (\elgg()->fields->get($type, $subtype) as $field) {
+			if (($field['type'] ?? '') === 'tags' && !empty($field['name'])) {
+				$tag_names[] = $field['name'];
+			}
+		}
+		$tag_names = array_unique($tag_names);
 		foreach ($tag_names as $tag_name) {
 			$return[$tag_name] = [];
 			foreach ((array) $entity->$tag_name as $tag) {
